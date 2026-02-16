@@ -1,0 +1,5 @@
+{
+  "operation_type": "process",
+  "data": [10, 20, 30, 40, 50],
+  "operation": "normalize"
+}

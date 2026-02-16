@@ -1,0 +1,54 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+
+AWSTemplateFormatVersion: 2010-09-09
+Transform:
+  - AWS::Serverless-2016-10-31
+
+Description: >
+  Scientific Data Processor Lambda with minimal dependencies
+
+Globals:
+  Function:
+    Runtime: python3.9
+    MemorySize: 128
+    Timeout: 30
+
+Parameters:
+  Environment:
+    Description: Environment name
+    Type: String
+    Default: dev
+  Architecture:
+    Description: Lambda architecture
+    Type: String
+    Default: x86_64
+    AllowedValues:
+      - x86_64
+      - arm64
+
+Resources:
+  ScientificProcessorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/api/processor.lambda_handler
+      Description: Handler for scientific data processing and S3 read operations
+      CodeUri: .
+      Architectures:
+        - !Ref Architecture
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action:
+                - s3:ListAllMyBuckets
+                - s3:ListBucket
+                - s3:GetObject
+                - s3:GetObjectVersion
+                - s3:HeadObject
+              Resource: "*"
+
+Outputs:
+  ScientificProcessorFunction:
+    Description: "Scientific Processor Lambda Function ARN"
+    Value: !GetAtt ScientificProcessorFunction.Arn

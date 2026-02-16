@@ -1,0 +1,4 @@
+{
+  "operation_type": "s3_list_objects",
+  "bucket": "seg-project1-scientific-data"
+}
