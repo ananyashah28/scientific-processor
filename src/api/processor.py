@@ -4,16 +4,31 @@
 import json
 import sys
 import boto3
+from botocore.config import Config
 import numpy as np
-from typing import Dict, List, Union
+from typing import Any
 
-# AWS SDK v1 - S3 client
-s3_client = boto3.client('s3')
+# Modern AWS SDK pattern with explicit configuration
+s3_config = Config(
+    region_name=None,  # Uses default region from environment
+    retries={
+        'max_attempts': 3,
+        'mode': 'standard'
+    }
+)
+s3_client = boto3.client('s3', config=s3_config)
 
-def lambda_handler(event, context):
+def lambda_handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
     """
     Lambda handler for scientific data processing and S3 read operations
     Direct invocation without API Gateway
+    
+    Args:
+        event: Lambda event containing operation type and parameters
+        context: Lambda context object
+        
+    Returns:
+        Response dictionary with operation results or error information
     """
     
     try:
@@ -63,8 +78,20 @@ def lambda_handler(event, context):
     except Exception as e:
         return {'error': str(e)}
 
-def process_data(data: List[Union[int, float]], operation: str) -> Dict:
-    """Process numerical data using NumPy operations"""
+def process_data(data: list[int | float], operation: str) -> dict[str, Any]:
+    """
+    Process numerical data using NumPy operations
+    
+    Args:
+        data: List of numerical values to process
+        operation: Type of operation ('stats', 'normalize', 'percentiles')
+        
+    Returns:
+        Dictionary containing processed results
+        
+    Raises:
+        ValueError: If operation is not supported
+    """
     arr = np.array(data, dtype=float)
     
     if operation == 'stats':
@@ -94,8 +121,13 @@ def process_data(data: List[Union[int, float]], operation: str) -> Dict:
     else:
         raise ValueError(f"Unsupported operation: {operation}")
 
-def list_s3_buckets() -> Dict:
-    """List S3 buckets (read-only)"""
+def list_s3_buckets() -> dict[str, Any]:
+    """
+    List S3 buckets (read-only)
+    
+    Returns:
+        Dictionary containing list of buckets with metadata or error information
+    """
     try:
         response = s3_client.list_buckets()
         buckets = [{'name': b['Name'], 'created': b['CreationDate'].isoformat()} 
@@ -104,8 +136,17 @@ def list_s3_buckets() -> Dict:
     except Exception as e:
         return {'error': str(e)}
 
-def list_s3_objects(bucket: str, max_keys: int = 10) -> Dict:
-    """List S3 objects in bucket (read-only)"""
+def list_s3_objects(bucket: str, max_keys: int = 10) -> dict[str, Any]:
+    """
+    List S3 objects in bucket (read-only)
+    
+    Args:
+        bucket: S3 bucket name
+        max_keys: Maximum number of keys to return (default: 10)
+        
+    Returns:
+        Dictionary containing list of objects with metadata or error information
+    """
     try:
         response = s3_client.list_objects_v2(Bucket=bucket, MaxKeys=max_keys)
         objects = []
@@ -117,8 +158,17 @@ def list_s3_objects(bucket: str, max_keys: int = 10) -> Dict:
     except Exception as e:
         return {'error': str(e)}
 
-def get_s3_object_info(bucket: str, key: str) -> Dict:
-    """Get S3 object metadata (read-only)"""
+def get_s3_object_info(bucket: str, key: str) -> dict[str, Any]:
+    """
+    Get S3 object metadata (read-only)
+    
+    Args:
+        bucket: S3 bucket name
+        key: S3 object key
+        
+    Returns:
+        Dictionary containing object metadata or error information
+    """
     try:
         response = s3_client.head_object(Bucket=bucket, Key=key)
         return {

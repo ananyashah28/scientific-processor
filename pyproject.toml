@@ -1,0 +1,19 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+
+[project]
+name = "scientific-processor"
+version = "1.0.0"
+description = "Scientific Data Processor Lambda with minimal dependencies"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26.0",
+    "boto3>=1.28.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.uv]
+dev-dependencies = []

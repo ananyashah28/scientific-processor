@@ -1,0 +1,20 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+
+[project]
+name = "scientific-processor-tests"
+version = "1.0.0"
+description = "Test dependencies for Scientific Data Processor"
+requires-python = ">=3.12"
+dependencies = [
+    "pytest>=7.0",
+    "moto==3.1.19",
+    "requests",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.uv]
+dev-dependencies = []

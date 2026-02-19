@@ -5,13 +5,14 @@ import json
 import unittest
 from unittest.mock import patch
 from datetime import datetime
+from typing import Any
 
 from src.api.processor import lambda_handler, process_data
 
 
 class TestProcessor(unittest.TestCase):
 
-    def test_health_check(self):
+    def test_health_check(self) -> None:
         """Test health check endpoint"""
         event = {
             'operation_type': 'health'
@@ -21,9 +22,9 @@ class TestProcessor(unittest.TestCase):
         
         assert response['status'] == 'healthy'
         assert 'numpy_version' in response
-        assert response['python_version'] == '3.9'
+        assert response['python_version'] == '3.12'
     
-    def test_process_stats(self):
+    def test_process_stats(self) -> None:
         """Test statistical processing"""
         event = {
             'operation_type': 'process',
@@ -39,7 +40,7 @@ class TestProcessor(unittest.TestCase):
         assert response['result']['mean'] == 3.0
         assert response['result']['sum'] == 15.0
 
-    def test_process_data_stats(self):
+    def test_process_data_stats(self) -> None:
         """Test process_data function directly"""
         data = [1, 2, 3, 4, 5]
         result = process_data(data, 'stats')
@@ -50,7 +51,7 @@ class TestProcessor(unittest.TestCase):
         assert result['min'] == 1.0
         assert result['max'] == 5.0
 
-    def test_invalid_operation(self):
+    def test_invalid_operation(self) -> None:
         """Test invalid operation handling"""
         event = {
             'operation_type': 'process',
@@ -63,7 +64,7 @@ class TestProcessor(unittest.TestCase):
         assert 'error' in response
 
     @patch('src.api.processor.s3_client')
-    def test_s3_list_buckets(self, mock_s3):
+    def test_s3_list_buckets(self, mock_s3: Any) -> None:
         """Test S3 list buckets"""
         mock_s3.list_buckets.return_value = {
             'Buckets': [{'Name': 'test-bucket', 'CreationDate': datetime(2023, 1, 1)}]
