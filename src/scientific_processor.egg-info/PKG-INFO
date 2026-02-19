@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: scientific-processor
+Version: 1.0.0
+Summary: Scientific Data Processor Lambda with minimal dependencies
+Requires-Python: >=3.12
+Requires-Dist: numpy>=1.26.0
+Requires-Dist: boto3>=1.28.0

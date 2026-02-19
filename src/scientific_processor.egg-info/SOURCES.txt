@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+src/api/__init__.py
+src/api/processor.py
+src/scientific_processor.egg-info/PKG-INFO
+src/scientific_processor.egg-info/SOURCES.txt
+src/scientific_processor.egg-info/dependency_links.txt
+src/scientific_processor.egg-info/requires.txt
+src/scientific_processor.egg-info/top_level.txt
